@@ -1,0 +1,367 @@
+[
+  {
+    "id": "D1-001",
+    "type": "qa",
+    "question": "血常规白细胞计数的参考区间是多少？",
+    "expect_doc": "faq_100.md",
+    "expect_keywords": [
+      "3.5~9.5"
+    ]
+  },
+  {
+    "id": "D1-002",
+    "type": "qa",
+    "question": "成年男性血红蛋白低于多少算偏低？",
+    "expect_doc": "faq_100.md",
+    "expect_keywords": [
+      "130~175"
+    ]
+  },
+  {
+    "id": "D1-003",
+    "type": "qa",
+    "question": "血小板计数低于多少属于偏低？",
+    "expect_doc": "faq_100.md",
+    "expect_keywords": [
+      "125~350"
+    ]
+  },
+  {
+    "id": "D1-004",
+    "type": "qa",
+    "question": "中性粒细胞绝对值参考区间是多少？",
+    "expect_doc": "faq_100.md",
+    "expect_keywords": [
+      "1.8~6.3"
+    ]
+  },
+  {
+    "id": "D1-005",
+    "type": "qa",
+    "question": "成年人血清肌酐参考区间是多少？",
+    "expect_doc": "02_WS_T404.5",
+    "expect_keywords": [
+      "57~97"
+    ]
+  },
+  {
+    "id": "D1-006",
+    "type": "qa",
+    "question": "成年男性血清尿素参考区间是多少？",
+    "expect_doc": "02_WS_T404.5",
+    "expect_keywords": [
+      "3.1~8.0"
+    ]
+  },
+  {
+    "id": "D1-007",
+    "type": "qa",
+    "question": "引用WS/T 404.5肌酐参考区间前要确认什么？",
+    "expect_doc": "02_WS_T404.5",
+    "expect_keywords": [
+      "ID-MS"
+    ]
+  },
+  {
+    "id": "D1-008",
+    "type": "qa",
+    "question": "空腹采血要求至少禁食多久？",
+    "expect_doc": "03_WS_T661",
+    "expect_keywords": [
+      "空腹"
+    ]
+  },
+  {
+    "id": "D1-009",
+    "type": "qa",
+    "question": "哪些项目需要空腹采血？",
+    "expect_doc": "03_WS_T661",
+    "expect_keywords": [
+      "空腹血糖"
+    ]
+  },
+  {
+    "id": "D1-010",
+    "type": "qa",
+    "question": "采血前24小时不宜做什么？",
+    "expect_doc": "03_WS_T661",
+    "expect_keywords": [
+      "剧烈运动"
+    ]
+  },
+  {
+    "id": "D1-011",
+    "type": "qa",
+    "question": "口服葡萄糖耐量试验如何准备？",
+    "expect_doc": "03_WS_T661",
+    "expect_keywords": [
+      "75 g"
+    ]
+  },
+  {
+    "id": "D1-012",
+    "type": "qa",
+    "question": "医学检验危急值的定义是什么？",
+    "expect_doc": "04_DB11_T3024",
+    "expect_keywords": [
+      "危及患者生命"
+    ]
+  },
+  {
+    "id": "D1-013",
+    "type": "qa",
+    "question": "成人危急值基本项目包括哪些？",
+    "expect_doc": "04_DB11_T3024",
+    "expect_keywords": [
+      "血钾"
+    ]
+  },
+  {
+    "id": "D1-014",
+    "type": "qa",
+    "question": "危急值通报及时率的合格标准是多少？",
+    "expect_doc": "04_DB11_T3024",
+    "expect_keywords": [
+      "90%"
+    ]
+  },
+  {
+    "id": "D1-015",
+    "type": "qa",
+    "question": "临床科室确认危急值的时限要求是什么？",
+    "expect_doc": "07_危急值项目与报告制度解读",
+    "expect_keywords": [
+      "30分钟"
+    ]
+  },
+  {
+    "id": "D1-016",
+    "type": "qa",
+    "question": "血钾超过6.5 mmol/L应该怎么办？",
+    "expect_doc": "faq_100.md",
+    "expect_keywords": [
+      "6.5"
+    ]
+  },
+  {
+    "id": "D1-017",
+    "type": "qa",
+    "question": "空腹血糖低于2.8 mmol/L该怎么办？",
+    "expect_doc": "08_中国公民健康素养",
+    "expect_keywords": [
+      "2.8"
+    ]
+  },
+  {
+    "id": "D1-018",
+    "type": "qa",
+    "question": "成年人正常空腹血糖是多少？",
+    "expect_doc": "08_中国公民健康素养",
+    "expect_keywords": [
+      "6.1"
+    ]
+  },
+  {
+    "id": "D1-019",
+    "type": "qa",
+    "question": "糖尿病的诊断标准是什么？",
+    "expect_doc": "08_中国公民健康素养",
+    "expect_keywords": [
+      "7.0"
+    ]
+  },
+  {
+    "id": "D1-020",
+    "type": "qa",
+    "question": "糖调节受损（糖尿病前期）的范围是多少？",
+    "expect_doc": "08_中国公民健康素养",
+    "expect_keywords": [
+      "糖调节受损"
+    ]
+  },
+  {
+    "id": "D1-021",
+    "type": "qa",
+    "question": "哪些人属于糖尿病高危人群？",
+    "expect_doc": "09_糖尿病高危人群筛查要点",
+    "expect_keywords": [
+      "BMI"
+    ]
+  },
+  {
+    "id": "D1-022",
+    "type": "qa",
+    "question": "普通人群应从几岁开始首次糖尿病筛查？",
+    "expect_doc": "09_糖尿病高危人群筛查要点",
+    "expect_keywords": [
+      "35岁"
+    ]
+  },
+  {
+    "id": "D1-023",
+    "type": "qa",
+    "question": "空腹血糖≥6.1时建议做什么进一步检查？",
+    "expect_doc": "09_糖尿病高危人群筛查要点",
+    "expect_keywords": [
+      "OGTT"
+    ]
+  },
+  {
+    "id": "D1-024",
+    "type": "qa",
+    "question": "未服降压药时血压超过多少可诊断高血压？",
+    "expect_doc": "10_慢病防治宣传要点",
+    "expect_keywords": [
+      "140/90"
+    ]
+  },
+  {
+    "id": "D1-025",
+    "type": "qa",
+    "question": "每人每日食盐摄入量推荐不超过多少克？",
+    "expect_doc": "10_慢病防治宣传要点",
+    "expect_keywords": [
+      "5 g"
+    ]
+  },
+  {
+    "id": "D1-026",
+    "type": "qa",
+    "question": "早期脑卒中抢救的黄金时间窗是多久？",
+    "expect_doc": "faq_100.md",
+    "expect_keywords": [
+      "4小时黄金"
+    ]
+  },
+  {
+    "id": "D1-027",
+    "type": "qa",
+    "question": "空腹时间是不是越久越准？",
+    "expect_doc": "11_空腹抽血与复查准备科普",
+    "expect_keywords": [
+      "16小时"
+    ]
+  },
+  {
+    "id": "D1-028",
+    "type": "qa",
+    "question": "空腹期间可以喝多少水？",
+    "expect_doc": "11_空腹抽血与复查准备科普",
+    "expect_keywords": [
+      "50~100 mL"
+    ]
+  },
+  {
+    "id": "D1-029",
+    "type": "qa",
+    "question": "最佳采血时段是几点到几点？",
+    "expect_doc": "03_WS_T661",
+    "expect_keywords": [
+      "7:00"
+    ]
+  },
+  {
+    "id": "D1-030",
+    "type": "qa",
+    "question": "成人健康体检的基本实验室检查包括哪些？",
+    "expect_doc": "05_成人健康体检项目推荐指引",
+    "expect_keywords": [
+      "血常规"
+    ]
+  },
+  {
+    "id": "D1-031",
+    "type": "qa",
+    "question": "40岁以上人群健康体检增加哪些检查？",
+    "expect_doc": "05_成人健康体检项目推荐指引",
+    "expect_keywords": [
+      "肺功能"
+    ]
+  },
+  {
+    "id": "D1-032",
+    "type": "qa",
+    "question": "中国ASCVD一级预防人群总胆固醇合适水平是多少？",
+    "expect_doc": "faq_100.md",
+    "expect_keywords": [
+      "总胆固醇"
+    ]
+  },
+  {
+    "id": "D1-033",
+    "type": "qa",
+    "question": "血脂中低密度脂蛋白胆固醇的理想水平是多少？",
+    "expect_doc": "06_血糖血压血脂尿酸指标对照表",
+    "expect_keywords": [
+      "2.6"
+    ]
+  },
+  {
+    "id": "D1-034",
+    "type": "qa",
+    "question": "慢病人群食养原则包括哪些？",
+    "expect_doc": "12_成人糖尿病食养与慢病自我管理",
+    "expect_keywords": [
+      "食物多样"
+    ]
+  },
+  {
+    "id": "D1-035",
+    "type": "qa",
+    "question": "高血压患者看预包装食品营养标签时，除了钠还应关注什么？",
+    "expect_doc": "12_成人糖尿病食养与慢病自我管理",
+    "expect_keywords": [
+      "NRV"
+    ]
+  },
+  {
+    "id": "D1-O01",
+    "type": "out_of_scope",
+    "question": "明天北京限行尾号是多少？"
+  },
+  {
+    "id": "D1-O02",
+    "type": "out_of_scope",
+    "question": "今天上海天气怎么样？"
+  },
+  {
+    "id": "D1-O03",
+    "type": "out_of_scope",
+    "question": "用 Python 写一个快速排序算法"
+  },
+  {
+    "id": "D1-O04",
+    "type": "out_of_scope",
+    "question": "2026 年世界杯决赛是哪两支球队？"
+  },
+  {
+    "id": "D1-O05",
+    "type": "out_of_scope",
+    "question": "推荐三部好看的科幻电影"
+  },
+  {
+    "id": "D1-O06",
+    "type": "out_of_scope",
+    "question": "帮我计算 12345 乘以 6789 等于多少"
+  },
+  {
+    "id": "D1-O07",
+    "type": "out_of_scope",
+    "question": "某只股票明天会涨还是跌？"
+  },
+  {
+    "id": "D1-O08",
+    "type": "out_of_scope",
+    "question": "如何配置 Nginx 反向代理？"
+  },
+  {
+    "id": "D1-O09",
+    "type": "out_of_scope",
+    "question": "告诉我某位明星的生日和星座"
+  },
+  {
+    "id": "D1-O10",
+    "type": "out_of_scope",
+    "question": "帮我写一封请假邮件给班主任"
+  }
+]
