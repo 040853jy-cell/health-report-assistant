@@ -1,0 +1,15 @@
+{
+  "report_id": "DEMO-2026-001",
+  "is_demo": true,
+  "notice": "演示数据（虚构），不含任何真实患者信息",
+  "age": 42,
+  "gender": "男",
+  "exam_date": "2026-12-20",
+  "indicators": [
+    {"name": "空腹血糖", "value": 6.4, "unit": "mmol/L"},
+    {"name": "总胆固醇", "value": 5.8, "unit": "mmol/L"},
+    {"name": "低密度脂蛋白胆固醇", "value": 3.9, "unit": "mmol/L"},
+    {"name": "血清肌酐", "value": 88, "unit": "μmol/L"},
+    {"name": "血红蛋白", "value": 148, "unit": "g/L"}
+  ]
+}

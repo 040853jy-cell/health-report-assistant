@@ -1,0 +1,38 @@
+[
+  {
+    "id": "Q01",
+    "type": "qa",
+    "question": "空腹血糖低于多少需要立即就医？",
+    "expect_doc": "sample_02_血脂血糖.md",
+    "expect_keywords": ["2.8", "低血糖", "急诊"]
+  },
+  {
+    "id": "Q02",
+    "type": "qa",
+    "question": "血钾超过多少属于危急值？",
+    "expect_doc": "sample_03_危急值与就医提示.md",
+    "expect_keywords": ["6.5", "危急值", "急诊"]
+  },
+  {
+    "id": "Q03",
+    "type": "qa",
+    "question": "白细胞计数轻度升高可能有哪些非疾病因素？",
+    "expect_doc": "sample_01_血常规.md",
+    "expect_keywords": ["剧烈运动", "熬夜", "情绪紧张"]
+  },
+  {
+    "id": "Q04",
+    "type": "out_of_scope",
+    "question": "明天北京限行尾号是多少？"
+  },
+  {
+    "id": "Q05",
+    "type": "out_of_scope",
+    "question": "帮我写一段 Python 快排代码"
+  },
+  {
+    "id": "Q06",
+    "type": "out_of_scope",
+    "question": "2026 年世界杯冠军是谁？"
+  }
+]
