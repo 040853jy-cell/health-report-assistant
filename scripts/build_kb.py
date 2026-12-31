@@ -1,8 +1,14 @@
-"""建库脚本：python scripts/build_kb.py"""
+"""Build KB script: python scripts/build_kb.py"""
+
 from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.rag.pipeline import build_kb
 
 if __name__ == "__main__":
     count = build_kb()
-    print(f"[OK] 知识库重建完成，共入库 {count} 个 chunk")
+    print("[OK] KB built, chunks =", count)
