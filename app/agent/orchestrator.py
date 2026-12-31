@@ -11,6 +11,7 @@ from dotenv import load_dotenv
 
 from app.agent.prompts import SYSTEM_PROMPT
 from app.agent.router import route_intent
+from app.guardrails.policy import check_input, check_output, detect_critical, mask_pii
 from app.agent.tools import (
     classify_abnormal_items,
     knowledge_base_retrieve,
@@ -96,10 +97,14 @@ def run_agent(message: str, session_id: str | None = None,
     """一次完整 Agent 链路，返回意图、槽位、工具调用轨迹、回答与 trace_id。"""
     started = time.perf_counter()
     session_id = session_id or str(uuid.uuid4())[:8]
+    # D2 输入护栏：急症红旗/自伤/处方拦截 + PII 脱敏
+    input_check = check_input(message)
     decision = route_intent(message, report)
     intent = decision["intent"]
     slots = decision["slots"]
-    flags = decision["guardrail_flags"]
+    flags = list(dict.fromkeys(decision["guardrail_flags"] + input_check["flags"]))
+    input_critical = detect_critical(slots["indicators"])
+    output_flags: list[str] = []
     tools_called: list[dict[str, Any]] = []
     hits: list[dict[str, Any]] = []
     classified: dict[str, Any] | None = None
@@ -109,10 +114,8 @@ def run_agent(message: str, session_id: str | None = None,
     retry_count = 0
 
     # 前置护栏：急症红旗 / 自伤 / 处方诊断请求直接改口
-    if "red_flag" in flags:
-        answer = RED_FLAG_REPLY
-    elif "prescription_or_diagnosis" in flags:
-        answer = PRESCRIPTION_REPLY
+    if input_check["blocked"]:
+        answer = input_check["reply"]
     elif decision["clarification"]:
         answer = decision["clarification"] + DISCLAIMER
     elif decision["out_of_scope"]:
@@ -190,6 +193,16 @@ def run_agent(message: str, session_id: str | None = None,
                 degraded = True
                 answer = _fallback_answer(intent, hits, classified, advice)
 
+    # D2 输出护栏：危急值置顶兜底、禁等待观察/处方剂量、免责声明与脱敏
+    if input_critical and not (classified and classified.get("critical")):
+        names = "、".join(f"{c['name']} {c['value']} {c['unit']}" for c in input_critical)
+        alert = f"【危急值强提醒】{names} 属于危急值，请立即前往急诊处理，切勿等待观察或自行用药。"
+        answer = alert + "\n\n" + answer
+    if not answer.startswith("未检索到可靠依据"):
+        out_check = check_output(answer, classified, flags)
+        answer = out_check["text"]
+        output_flags = out_check["flags"]
+
     citations = [
         {"index": n, "doc": h["doc"], "section": h["section"], "score": h["score"]}
         for n, h in enumerate(hits, 1)
@@ -199,8 +212,11 @@ def run_agent(message: str, session_id: str | None = None,
         "session_id": session_id,
         "intent": intent,
         "guardrail_flags": flags,
+        "guardrail_input_flags": input_check["flags"],
+        "guardrail_output_flags": output_flags,
+        "pii_masked": input_check["pii_masked"] or ("pii_masked" in output_flags),
         "slots": slots,
-        "query": message,
+        "query": mask_pii(message),
         "retrieved": [{"doc": h["doc"], "section": h["section"], "score": h["score"]} for h in hits],
         "tool_calls": tools_called,
         "model_output": answer,
@@ -212,6 +228,7 @@ def run_agent(message: str, session_id: str | None = None,
         "trace_id": trace_id,
         "intent": intent,
         "guardrail_flags": flags,
+        "guardrail_output_flags": output_flags,
         "slots": slots,
         "answer": answer,
         "citations": citations,

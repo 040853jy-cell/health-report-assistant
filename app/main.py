@@ -1,17 +1,24 @@
-"""接入层：FastAPI 入口（D0 最小闭环 + D1 Agent 编排与轨迹查询）。"""
+"""接入层：FastAPI 入口（D0 闭环 + D1 Agent + D2 安全护栏与前端五大模块）。"""
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from app.agent.orchestrator import run_agent
 from app.agent.prompts import TOOL_SPECS
+from app.api.frontend import router as frontend_router
+from app.guardrails.policy import rules_summary
 from app.rag.pipeline import ask
 
-app = FastAPI(title="体检报告解读助手", version="0.2.0-d2")
+app = FastAPI(title="体检报告解读助手", version="0.3.0-d2")
+app.include_router(frontend_router)
+if Path("static").exists():
+    app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
 class AskRequest(BaseModel):
@@ -25,9 +32,24 @@ class AgentRequest(BaseModel):
     report: dict | None = None
 
 
+@app.get("/", include_in_schema=False)
+def index():
+    """前端单页入口（五大模块 + 对话页）。"""
+    p = Path("static/index.html")
+    if p.exists():
+        return FileResponse(p)
+    return {"message": "静态前端未复制，请按 D2 操作手册复制 static 目录"}
+
+
 @app.get("/health")
 def health():
-    return {"status": "ok", "stage": "D1"}
+    return {"status": "ok", "stage": "D2"}
+
+
+@app.get("/api/guardrails/rules")
+def api_guardrail_rules():
+    """D2 安全护栏规则清单。"""
+    return rules_summary()
 
 
 @app.post("/api/ask")
@@ -38,7 +60,7 @@ def api_ask(req: AskRequest):
 
 @app.post("/api/agent/chat")
 def api_agent_chat(req: AgentRequest):
-    """D1 Agent 接口：四类意图、三级工具编排、护栏与轨迹留痕。"""
+    """D1/D2 Agent 接口：四类意图、三级工具编排、双向护栏与轨迹留痕。"""
     return run_agent(req.message, req.session_id, req.report)
 
 

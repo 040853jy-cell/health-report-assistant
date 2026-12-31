@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f4c81">
+  <link rel="icon" href="data:,">
+  <title>体检报告解读助手 · 演示版</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>
+    </span>
+    <span class="brand-text">体检报告解读助手</span>
+    <span class="tag">演示版</span>
+  </div>
+  <div class="top-right">
+    <span id="userBadge" class="user-badge">未登录</span>
+    <span class="disclaimer">AI 辅助解读，仅供参考，不能替代执业医师诊断 · 危急值请立即急诊</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side" aria-label="功能导航">
+    <div class="side-title">工作台</div>
+    <button class="nav active" data-tab="profile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+      <span>登录与档案</span>
+    </button>
+    <button class="nav" data-tab="upload">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15h6M12 12v6"/></svg>
+      <span>上传与校对</span>
+    </button>
+    <button class="nav" data-tab="interpret">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/><circle cx="18" cy="18" r="3"/></svg>
+      <span>四段式解读</span>
+    </button>
+    <button class="nav" data-tab="advice">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3.2 8.2-7 9-3.8-.8-7-4-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span>就医与分享</span>
+    </button>
+    <button class="nav" data-tab="history">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 15l4-5 4 3 6-8"/><circle cx="19" cy="5" r="1.5"/></svg>
+      <span>历史与趋势</span>
+    </button>
+    <button class="nav" data-tab="chat">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H7l-4 2 1.2-4.2A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg>
+      <span>智能对话</span>
+    </button>
+    <div class="side-foot">
+      <button id="btnGuardrails" class="btn btn-ghost btn-block">查看安全护栏规则</button>
+      <div class="side-note">全部为虚构演示数据<br>不含真实患者信息</div>
+    </div>
+  </nav>
+
+  <main class="content">
+    <!-- 1 登录与档案 -->
+    <section class="panel active" id="tab-profile">
+      <div class="panel-head"><span class="eyebrow">STEP 01</span><h2>登录注册与档案</h2><p class="hint">演示级本地档案，手机号脱敏保存；不收集真实身份信息或真实检验单。</p></div>
+      <div class="card">
+        <div class="card-head"><h3>用户登录 / 注册</h3><span class="pill">本地脱敏</span></div>
+        <div class="row">
+          <input id="authName" placeholder="姓名（演示）" value="王静怡">
+          <input id="authPhone" placeholder="手机号（演示）" value="13800000000">
+          <button id="btnAuth" class="btn btn-primary">登录 / 注册</button>
+        </div>
+        <div id="profileBox" class="info-box">尚未登录，点击上方按钮进入演示。</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>添加家庭成员</h3><span class="pill">可选</span></div>
+        <div class="row">
+          <input id="famName" placeholder="姓名">
+          <input id="famRelation" placeholder="关系（如母亲）">
+          <input id="famAge" placeholder="年龄" type="number" min="0">
+          <button id="btnFamily" class="btn">添加成员</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 上传与校对 -->
+    <section class="panel" id="tab-upload">
+      <div class="panel-head"><span class="eyebrow">STEP 02</span><h2>报告上传与结构化校对</h2><p class="hint">OCR 降级主链路：内置虚构结构化报告或手动录入指标，支持人工校对与原图本地留档（不上传服务器）。</p></div>
+      <div class="card hero-card">
+        <div class="hero-copy"><h3>快速开始</h3><p class="hint">推荐先一键载入 2 份演示报告，其中 <b>DEMO-2026-002</b> 含血钾、空腹血糖两项危急值，可直接用于「四段式解读」演示。</p></div>
+        <button id="btnLoadDemo" class="btn btn-primary">一键载入演示报告</button>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>手动录入结构化指标</h3><span class="pill">人工校对</span></div>
+        <div class="row">
+          <input id="reportName" placeholder="报告名称" value="演示体检报告">
+          <input id="reportAge" placeholder="年龄" type="number" min="0" value="58">
+          <select id="reportGender"><option>女</option><option>男</option></select>
+        </div>
+        <div class="row">
+          <input id="indName" placeholder="指标名（如 血钾）">
+          <input id="indValue" placeholder="数值" type="number" step="0.01">
+          <input id="indUnit" placeholder="单位（选填）">
+          <button id="btnAddInd" class="btn">加入清单</button>
+        </div>
+        <div id="draftList" class="info-box">当前录入清单：空</div>
+        <div class="row">
+          <input id="localFile" type="file" accept="image/*,.pdf">
+          <span class="hint">原图仅作本地留档，用于人工校对与定位说明</span>
+        </div>
+        <div class="row"><button id="btnSaveReport" class="btn btn-primary">保存结构化报告</button></div>
+      </div>
+      <div id="reportList"></div>
+    </section>
+
+    <!-- 3 四段式解读 -->
+    <section class="panel" id="tab-interpret">
+      <div class="panel-head"><span class="eyebrow">STEP 03</span><h2>四段式解释与综合解读</h2><p class="hint">每项指标按「参考区间 → 本次结果 → 偏离说明 → 就医复查」四段展示，危急值自动置顶。</p></div>
+      <div class="card action-bar">
+        <div class="row">
+          <select id="interpretSelect"></select>
+          <button id="btnInterpret" class="btn btn-primary">生成解读</button>
+          <button id="btnInterpretDemo" class="btn btn-ghost">载入演示报告</button>
+        </div>
+      </div>
+      <div id="interpretOverview"></div>
+      <div id="interpretFilter"></div>
+      <div id="interpretResult"></div>
+    </section>
+
+    <!-- 4 就医建议与分享 -->
+    <section class="panel" id="tab-advice">
+      <div class="panel-head"><span class="eyebrow">STEP 04</span><h2>就医建议与脱敏分享</h2><p class="hint">给出科室、紧急度与复查计划；支持浏览器打印导出 PDF 和 7 天脱敏分享码。</p></div>
+      <div class="card action-bar">
+        <div class="row">
+          <select id="adviceSelect"></select>
+          <button id="btnAdvice" class="btn btn-primary">生成就医建议</button>
+          <button id="btnPrint" class="btn btn-ghost" onclick="window.print()">导出 PDF</button>
+        </div>
+      </div>
+      <div id="adviceResult"></div>
+      <div class="card">
+        <div class="card-head"><h3>7 天脱敏分享</h3><span class="pill">不含身份信息</span></div>
+        <div class="row">
+          <button id="btnShare" class="btn">生成分享码</button>
+          <input id="shareCode" placeholder="输入分享码查询">
+          <button id="btnGetShare" class="btn">查询分享</button>
+        </div>
+        <div id="shareResult" class="info-box">分享内容仅含指标分级与就医建议，不含姓名、手机号等身份信息。</div>
+      </div>
+    </section>
+
+    <!-- 5 历史与趋势 -->
+    <section class="panel" id="tab-history">
+      <div class="panel-head"><span class="eyebrow">STEP 05</span><h2>历史报告与趋势</h2><p class="hint">同一指标保存两份及以上报告即可绘出趋势；支持科普收藏。</p></div>
+      <div class="card">
+        <div class="card-head"><h3>指标历史趋势</h3><span class="pill">离线可用</span></div>
+        <div id="trendChart" class="chart"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>科普收藏</h3></div>
+        <div class="row">
+          <input id="favTitle" placeholder="科普标题">
+          <input id="favSource" placeholder="来源（如 国家卫健委）">
+          <button id="btnFav" class="btn btn-primary">收藏</button>
+        </div>
+        <div id="favList" class="info-box">暂无收藏</div>
+      </div>
+    </section>
+
+    <!-- 6 智能对话 -->
+    <section class="panel" id="tab-chat">
+      <div class="panel-head"><span class="eyebrow">STEP 06</span><h2>智能对话</h2><p class="hint">展示回答、引用依据、意图、护栏标记、工具调用链与 trace_id；点回答下方「查看依据与链路」可展开细节。</p></div>
+      <div class="card chat-card">
+        <div id="chatLog" class="chatlog"><div class="msg bot"><span class="avatar">AI</span><div class="msg-body"><div class="bubble">您好，我是体检报告解读助手，仅提供健康科普、指标分级与就医指引参考。可点击下方快捷问题体验。</div></div></div></div>
+        <div class="row quick">
+          <button class="btn btn-chip" data-q="空腹采血要求至少禁食多久？">知识问答</button>
+          <button class="btn btn-chip" data-q="血钾 6.8 mmol/L 该看哪个科、多久复查？">危急值编排</button>
+          <button class="btn btn-chip" data-q="我胸痛、呼吸困难，怎么办？">红旗拦截</button>
+          <button class="btn btn-chip" data-q="明天北京限行尾号是多少？">超纲拒答</button>
+        </div>
+        <div class="row chat-input-row">
+          <input id="chatInput" placeholder="例如：空腹采血要求至少禁食多久？" class="grow">
+          <button id="btnChat" class="btn btn-primary">发送</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<div id="modal" class="modal hidden"><div class="modal-box">
+  <h3>安全护栏规则清单</h3>
+  <pre id="modalText"></pre>
+  <div class="row"><button id="btnCloseModal" class="btn btn-primary">关闭</button></div>
+</div></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
